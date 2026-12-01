@@ -82,7 +82,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with: { go-version-file: go.mod, check-latest: true, cache: true }
-      - run: env "$(go -C "${{ github.workspace }}/tools/covblocks" tool -n golang.org/x/vuln/cmd/govulncheck)" ./...
+      - run: env "$(go -C "${{ github.workspace }}/tools/govulncheck" tool -n golang.org/x/vuln/cmd/govulncheck)" ./...
 
   # Parsing is byte-for-byte and integer widths matter in a decoder, so every
   # architecture the organisation targets runs the suite, the 32-bit ones
